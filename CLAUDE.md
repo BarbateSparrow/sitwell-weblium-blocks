@@ -51,6 +51,7 @@ Edits to `blocks/<name>/src/*` show up on refresh — no build needed.
 ```bash
 npm run build              # all blocks
 npm run build:slipmat      # just slipmat-generator
+npm run build:diggers      # just diggers-records
 ```
 Then copy the entire contents of `blocks/<name>/dist/index.html` into the
 Weblium "Embed code" block.
@@ -105,6 +106,24 @@ still be rotated/tilted — this is intentional, only export is forced flat.
 
 **Roadmap:** Stage 1 (PDF export with pin-hole and marker) is done.
 Stage 2 is order-form integration — see `blocks/slipmat-generator/README.md`.
+
+### diggers-records
+
+Scena5 Diggers record list on https://sitwell.com.ua/diggers. Reads the
+published CSV of the DIGGERS_v2 sheet (client table) and renders a
+searchable/filterable list; "Замовити" opens Telegram @sitwell17.
+See `blocks/diggers-records/README.md` for the column contract.
+
+**Runtime config contract** (from `config.json` → `runtime`, exposed as
+`window.DIGGERS_CONFIG` via `runtime_global`):
+```js
+window.DIGGERS_CONFIG = { CSV_URL, ORDER_URL, PAGE_SIZE, STYLES: [...] }
+```
+`build.js` uses `runtime_global` + `runtime` from a block's `config.json`
+when present; otherwise it falls back to the slipmat (Mapbox) contract.
+
+**Font:** Blasters subset in `scena5/fonts/*.woff`, loaded via jsDelivr
+`@main` — font changes go live only after merge to `main`.
 
 ## Code style
 

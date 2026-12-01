@@ -6,6 +6,7 @@
   "scripts": {
     "build": "node scripts/build.js",
     "build:slipmat": "node scripts/build.js slipmat-generator",
+    "build:diggers": "node scripts/build.js diggers-records",
     "dev": "python3 -m http.server 5173 --directory .",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",

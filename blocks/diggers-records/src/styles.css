@@ -1,0 +1,62 @@
+/* Blasters (Latin + Cyrillic subset), served from this repo via jsDelivr. */
+@font-face{font-family:"Blasters";src:url("https://cdn.jsdelivr.net/gh/BarbateSparrow/sitwell-weblium-blocks@main/scena5/fonts/Blasters-Regular.woff") format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Blasters";src:url("https://cdn.jsdelivr.net/gh/BarbateSparrow/sitwell-weblium-blocks@main/scena5/fonts/Blasters-Bold.woff") format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"Blasters";src:url("https://cdn.jsdelivr.net/gh/BarbateSparrow/sitwell-weblium-blocks@main/scena5/fonts/Blasters-ExtraBold.woff") format("woff");font-weight:800;font-display:swap}
+
+/* ==== SITWELL DIGGERS — блок «Список платівок» ==== */
+.sd-wrap{--bg:#141414;--panel:#1d1d1d;--line:#2c2c2c;--text:#f2f2f2;--muted:#8d8d8d;--accent:#eb4025;
+  font-family:"Blasters",system-ui,sans-serif;color:var(--text);background:var(--bg);
+  max-width:1200px;margin:0 auto;padding:56px 24px 72px;box-sizing:border-box}
+.sd-wrap *{box-sizing:border-box}
+.sd-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.sd-title{font-size:clamp(32px,5vw,56px);font-weight:800;letter-spacing:.02em;text-transform:uppercase;margin:0;line-height:1}
+.sd-count{color:var(--muted);font-size:14px}
+.sd-count b{color:var(--text);font-weight:700}
+.sd-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.sd-search{flex:1 1 320px;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:999px;
+  padding:13px 20px;font:inherit;font-size:15px;outline:none;transition:border-color .15s}
+.sd-search:focus{border-color:var(--accent)}
+.sd-search::placeholder{color:var(--muted)}
+.sd-select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:12px 18px;font:inherit;font-size:14px;cursor:pointer}
+.sd-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.sd-chip{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer;transition:.15s}
+.sd-chip:hover{border-color:var(--muted)}
+.sd-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.sd-list{border-top:1px solid var(--line)}
+.sd-row{display:grid;grid-template-columns:56px minmax(0,2.2fr) minmax(0,1.4fr) 56px minmax(0,1.1fr) 72px 190px;
+  gap:16px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line);transition:background .12s}
+.sd-row:hover{background:#1a1a1a}
+.sd-th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em;padding:12px 4px}
+.sd-th:hover{background:none}
+.sd-num{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.sd-artist{font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sd-rtitle{color:#cfcfcf;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+.sd-label{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sd-cat{color:var(--muted);font-size:12px;margin-top:2px}
+.sd-year{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.sd-style{color:var(--muted);font-size:13px;line-height:1.35}
+.sd-price{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;text-align:right}
+.sd-actions{display:flex;gap:8px;justify-content:flex-end}
+.sd-btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700;
+  text-decoration:none;white-space:nowrap;cursor:pointer;border:1px solid var(--line);color:var(--text);background:transparent;font-family:inherit;transition:.15s}
+.sd-btn:hover{border-color:var(--text)}
+.sd-btn--buy{background:var(--accent);border-color:var(--accent);color:#fff}
+.sd-btn--buy:hover{background:#ff5534;border-color:#ff5534}
+.sd-tag{display:inline-block;margin-left:8px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#141414;background:#d9d9d9;border-radius:4px;padding:2px 6px;vertical-align:2px}
+.sd-more{display:block;margin:32px auto 0;padding:14px 32px}
+.sd-empty{padding:48px 0;text-align:center;color:var(--muted)}
+.sd-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:#fff;color:#141414;
+  padding:12px 18px;border-radius:12px;font-size:14px;font-weight:500;transition:.2s;pointer-events:none;z-index:50;max-width:90vw;text-align:center}
+.sd-toast.on{opacity:1;transform:translateX(-50%)}
+@media (max-width:900px){
+  .sd-wrap{padding:40px 16px 56px}
+  .sd-th{display:none}
+  .sd-row{grid-template-columns:48px 1fr auto;grid-template-areas:"num main price" "num meta meta" "num act act";gap:6px 12px;padding:18px 0}
+  .sd-c-num{grid-area:num}.sd-c-main{grid-area:main}.sd-c-price{grid-area:price}
+  .sd-c-label,.sd-c-year,.sd-c-style{display:none}
+  .sd-c-meta{display:block!important;grid-area:meta;color:var(--muted);font-size:13px}
+  .sd-c-act{grid-area:act}
+  .sd-actions{justify-content:flex-start;margin-top:8px}
+  .sd-artist,.sd-rtitle{white-space:normal}
+}
+.sd-c-meta{display:none}

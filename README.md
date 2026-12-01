@@ -51,6 +51,7 @@ directly.
 ```bash
 npm run build                  # builds all blocks
 npm run build:slipmat          # builds just slipmat-generator
+npm run build:diggers          # builds just diggers-records
 ```
 
 Weblium's **Custom Code** block has three separate tabs — HTML, CSS/LESS, and
@@ -75,3 +76,4 @@ reference view of the fully-composed output; do not paste it into Weblium.
 | Name                                              | Purpose                                                 | Weblium page                                    |
 | ------------------------------------------------- | ------------------------------------------------------- | ----------------------------------------------- |
 | [slipmat-generator](./blocks/slipmat-generator/)  | Mapbox-based generator that produces a print-ready map  | https://sitwell.com.ua/slipmats#services        |
+| [diggers-records](./blocks/diggers-records/)      | Scena5 Diggers record list from the DIGGERS_v2 CSV      | https://sitwell.com.ua/diggers                  |

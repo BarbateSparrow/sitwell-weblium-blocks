@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Diggers records — DEV</title>
+    <link rel="stylesheet" href="../blocks/diggers-records/src/styles.css" />
+    <style>
+      body {
+        margin: 0;
+        background: #141414;
+      }
+      .dev-header {
+        position: fixed;
+        top: 6px;
+        left: 6px;
+        z-index: 9999;
+        padding: 3px 8px;
+        background: #ffea3b;
+        color: #111;
+        font:
+          11px/1.4 ui-monospace,
+          monospace;
+        border-radius: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dev-header">DEV · diggers-records</div>
+    <div id="mount"></div>
+    <script>
+      // Loads markup from the template and config from config.json, then the script.
+      Promise.all([
+        fetch('../blocks/diggers-records/src/template.html').then(function (r) {
+          return r.text();
+        }),
+        fetch('../blocks/diggers-records/config.json').then(function (r) {
+          return r.json();
+        }),
+      ]).then(function (res) {
+        var html = res[0]
+          .replace(/<style>[\s\S]*?<\/style>/, '')
+          .replace(/<script>[\s\S]*?<\/script>/g, '');
+        document.getElementById('mount').innerHTML = html;
+        window[res[1].runtime_global] = res[1].runtime;
+        var s = document.createElement('script');
+        s.src = '../blocks/diggers-records/src/script.js';
+        document.body.appendChild(s);
+      });
+    </script>
+  </body>
+</html>
