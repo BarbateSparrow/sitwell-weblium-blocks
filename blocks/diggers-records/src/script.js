@@ -9,7 +9,7 @@
  *   - "Замовити" copies a ready order text to the clipboard and opens the
  *     Telegram chat with @sitwell17.
  *   - Optional columns: release_id / listing_id add a Discogs button,
- *     Status = "Резерв" adds a badge and hides "Замовити".
+ *     Status = "Резерв" replaces "Замовити" with a disabled "Резерв" pill.
  *
  * Config (window.DIGGERS_CONFIG, injected by build.js from config.json):
  *   CSV_URL    — "Publish to web → CSV" link of the DIGGERS_v2 sheet
@@ -224,9 +224,7 @@
     return (
       '<div class="sd-row">' +
       '<div class="sd-num sd-c-num">' + esc(o.n) + '</div>' +
-      '<div class="sd-c-main"><div class="sd-artist">' + esc(o.a || '—') +
-      (o.res ? '<span class="sd-tag">резерв</span>' : '') +
-      '</div><div class="sd-rtitle">' + esc(o.t) + '</div></div>' +
+      '<div class="sd-c-main"><div class="sd-artist">' + esc(o.a || '—') + '</div><div class="sd-rtitle">' + esc(o.t) + '</div></div>' +
       '<div class="sd-c-label"><div class="sd-label">' + esc(o.l) +
       '</div><div class="sd-cat">' + esc(o.c) + '</div></div>' +
       '<div class="sd-year sd-c-year">' + esc(o.y) + '</div>' +
@@ -234,8 +232,12 @@
       '<div class="sd-c-meta">' + meta + '</div>' +
       '<div class="sd-price sd-c-price">' + price + '</div>' +
       '<div class="sd-actions sd-c-act">' +
-      (dz ? '<a class="sd-btn" href="' + dz + '" target="_blank" rel="noopener">Discogs</a>' : '') +
-      (o.res ? '' : '<button class="sd-btn sd-btn--buy" type="button" data-n="' + esc(o.n) + '">Замовити</button>') +
+      // slot 1: Discogs (empty placeholder keeps the column aligned)
+      (dz ? '<a class="sd-btn" href="' + dz + '" target="_blank" rel="noopener">Discogs</a>' : '<span></span>') +
+      // slot 2: order, or a disabled "Резерв" pill for reserved records
+      (o.res
+        ? '<span class="sd-btn sd-btn--off" title="Платівка в резерві">Резерв</span>'
+        : '<button class="sd-btn sd-btn--buy" type="button" data-n="' + esc(o.n) + '">Замовити</button>') +
       '</div></div>'
     );
   }
