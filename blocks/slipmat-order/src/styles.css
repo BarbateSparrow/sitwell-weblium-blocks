@@ -1,0 +1,501 @@
+/* === SLIPMAT ORDER — custom styles (dark Sitwell theme) === */
+/* NOTE: variables live on .so-wrap, NOT :root. Weblium prefixes every selector
+   in the CSS tab with the embed scope, which turns `:root` into `[embed] :root`
+   — a selector that matches nothing, so the custom properties silently vanish
+   (borders/toggle rendered blank on the live page). .so-wrap is a real element
+   that wraps the whole block, so the vars cascade to every descendant. */
+.so-wrap {
+  --so-accent: #eb4025;          /* Sitwell brand red — matches the site fields */
+  --so-fg: #ffffff;
+  --so-muted: #b3b3b3;
+  --so-field-bg: #1a1a1a;
+  --so-border: var(--so-accent);
+  --so-gap: 24px;                /* matches the site form field offset */
+  /* Site typography: Druk for headings/price/button, Gilroy for body/fields.
+     Falls back to sane defaults in the dev harness (site vars absent there). */
+  --so-font-body: var(--ui-text-font-family, 'Gilroy-Light', -apple-system, sans-serif);
+  --so-font-head: var(--ui-block-title-font-family, 'Druk Text Wide Cyr', sans-serif);
+
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--so-font-body);
+  color: var(--so-fg);
+}
+.so-wrap *,
+.so-wrap *::before,
+.so-wrap *::after {
+  box-sizing: border-box;
+}
+
+/* ── Map section: full-width 3:1 banner with centered dot ─────── */
+.so-map-section {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  min-height: 240px;
+  overflow: hidden;
+}
+.so-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #101010;
+}
+/* Hairline frame so the dark map reads as a distinct panel against the
+   near-black page. Outer box-shadow paints outside the box, so the map
+   canvas (absolute, inset:0) never covers it. */
+.so-map-section {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09);
+}
+.so-map .mapboxgl-canvas {
+  outline: none;
+}
+
+/* Center dot: white with a thin black ring, non-interactive */
+.so-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1.5px solid #000;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 3;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+/* Zoom controls (+/-) restyled to match the dark map + red accent */
+.so-map .mapboxgl-ctrl-group {
+  background: #141414;
+  border: 1px solid var(--so-accent);
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+}
+.so-map .mapboxgl-ctrl-group button {
+  width: 34px;
+  height: 34px;
+  background-color: transparent;
+}
+.so-map .mapboxgl-ctrl-group button + button {
+  border-top: 1px solid rgba(232, 73, 29, 0.5);
+}
+/* mapbox ships black icons — invert to white so they read on the dark button */
+.so-map .mapboxgl-ctrl-group button .mapboxgl-ctrl-icon {
+  filter: invert(1);
+}
+.so-map .mapboxgl-ctrl-group button:hover {
+  background-color: var(--so-accent);
+}
+.so-map .mapboxgl-ctrl-group button:disabled .mapboxgl-ctrl-icon {
+  filter: invert(1);
+  opacity: 0.35;
+}
+
+/* ── Order section: preview | form ───────────────────────────── */
+.so-order-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+  padding: 40px 0;
+}
+
+/* Left column: round live preview */
+.so-preview-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.so-preview-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #101010;
+  border-radius: 50%;
+  overflow: hidden;
+  /* Edge highlight (reads as the physical felt rim) + soft depth so the
+     circle lifts off the near-black page. Outer shadows — not covered by
+     the absolutely-positioned image inside. */
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 24px 60px rgba(0, 0, 0, 0.45);
+}
+/* Inner vignette painted ABOVE the image (the img covers the wrap's own
+   background, so an inset shadow on .so-preview-wrap would be hidden). */
+.so-preview-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: inset 0 0 55px rgba(0, 0, 0, 0.5);
+}
+.so-preview-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.so-spindle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1.5px solid #000;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.so-note {
+  margin: 20px 0 4px;
+  font-size: 14px;
+  color: var(--so-muted);
+}
+/* Caption under the slipmat preview — larger than the helper .so-note used
+   elsewhere (e.g. the delivery fallback note, which stays 14px). */
+.so-preview-col .so-note {
+  font-size: 18px;
+}
+.so-price {
+  margin: 4px 0 0;
+  font-family: var(--so-font-head);
+  /* Match the site's ui-heading size (24px) so the price reads at the same
+     size as the "old" block's "1250 грн / шт" heading, not larger. */
+  font-size: var(--ui-heading-size, 24px);
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--so-fg);
+}
+
+/* Right column: form */
+.so-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--so-gap);
+}
+.so-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.so-field--qty {
+  align-items: flex-start;
+}
+.so-label {
+  font-size: 18px;
+  color: var(--so-fg);
+}
+.so-label b {
+  color: var(--so-accent);
+  font-weight: 700;
+}
+.so-input {
+  width: 100%;
+  height: 52px;
+  padding: 8px 14px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--so-fg);
+  background: var(--so-field-bg);
+  border: 2px solid var(--so-border);
+  border-radius: 0;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.so-textarea {
+  height: auto;
+  min-height: 52px;
+  resize: vertical;
+  line-height: 1.4;
+}
+.so-input::placeholder {
+  color: #6f6f6f;
+}
+.so-input:focus {
+  box-shadow: 0 0 0 2px rgba(235, 64, 37, 0.35);
+}
+.so-input.so-invalid {
+  border-color: #ff5252;
+  box-shadow: 0 0 0 2px rgba(255, 82, 82, 0.3);
+}
+
+/* On-map geocoder, styled to match the +/- controls (dark + red accent) */
+.so-geocoder {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(420px, 82%);
+  z-index: 4;
+}
+.so-geocoder .mapboxgl-ctrl-geocoder {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  background: #141414;
+  border: 1px solid var(--so-accent);
+  border-radius: 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  font-family: inherit;
+}
+.so-geocoder .mapboxgl-ctrl-geocoder--input {
+  height: 46px;
+  padding: 6px 12px 6px 40px;
+  font-size: 14px;
+  color: var(--so-fg);
+}
+.so-geocoder .mapboxgl-ctrl-geocoder--input::placeholder {
+  color: #9a9a9a;
+}
+.so-geocoder .mapboxgl-ctrl-geocoder--input:focus {
+  outline: none;
+}
+.so-geocoder .mapboxgl-ctrl-geocoder--icon-search {
+  top: 12px;
+  left: 10px;
+  width: 22px;
+  height: 22px;
+  fill: #cfcfcf;
+}
+.so-geocoder .mapboxgl-ctrl-geocoder--icon-close,
+.so-geocoder .mapboxgl-ctrl-geocoder--icon-loading {
+  fill: #cfcfcf;
+}
+.so-geocoder .mapboxgl-ctrl-geocoder--button {
+  background: transparent;
+}
+.so-geocoder .suggestions {
+  background: #141414;
+  border: 1px solid var(--so-accent);
+  border-radius: 0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+.so-geocoder .suggestions > li > a {
+  color: var(--so-fg);
+}
+.so-geocoder .suggestions > li > a:hover,
+.so-geocoder .suggestions > .active > a {
+  background: rgba(235, 64, 37, 0.25);
+  color: var(--so-fg);
+}
+
+/* ── Nova Poshta delivery (city autocomplete → warehouse select) ─── */
+.so-np {
+  display: flex;
+  flex-direction: column;
+  gap: var(--so-gap);
+}
+.so-np-city-wrap {
+  position: relative;
+}
+.so-np-list {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  max-height: 240px;
+  overflow-y: auto;
+  background: #141414;
+  border: 1px solid var(--so-accent);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+.so-np-list > li {
+  padding: 10px 14px;
+  font-size: 14px;
+  color: var(--so-fg);
+  cursor: pointer;
+}
+.so-np-list > li:hover,
+.so-np-list > li.so-active {
+  background: rgba(235, 64, 37, 0.25);
+}
+.so-np-list > li.so-np-empty {
+  color: var(--so-muted);
+  cursor: default;
+}
+.so-input:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* "Деякі побажання" — field-like row with a switch on the right */
+.so-comment-toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 15px;
+  color: var(--so-fg);
+  user-select: none;
+}
+.so-switch-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.so-switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--so-field-bg);
+  border: 1px solid var(--so-border);
+  transition: background 0.15s ease;
+}
+.so-switch::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transform: translateY(-50%);
+  transition: left 0.15s ease;
+}
+.so-switch-input:checked + .so-switch {
+  background: var(--so-accent);
+}
+.so-switch-input:checked + .so-switch::after {
+  left: 25px;
+}
+.so-switch-input:focus-visible + .so-switch {
+  box-shadow: 0 0 0 2px rgba(235, 64, 37, 0.35);
+}
+
+/* ── Quantity stepper (−/+ only, no manual entry) ────────────────── */
+.so-qty-stepper {
+  display: inline-flex;
+  align-items: stretch;
+  border: 2px solid var(--so-accent);
+  width: max-content;
+}
+.so-qty-btn {
+  width: 48px;
+  height: 52px;
+  border: none;
+  background: #141414;
+  color: var(--so-fg);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.so-qty-btn:hover:not(:disabled) {
+  background: var(--so-accent);
+}
+.so-qty-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.so-qty-value {
+  min-width: 56px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  background: var(--so-field-bg);
+  border-left: 2px solid var(--so-accent);
+  border-right: 2px solid var(--so-accent);
+}
+
+/* honeypot — visually hidden but present for bots */
+.so-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.so-turnstile {
+  min-height: 0;
+}
+
+.so-error {
+  margin: 0;
+  color: #ff5252;
+  font-size: 14px;
+}
+
+.so-btn {
+  height: 56px;
+  border: 2px solid var(--so-accent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--so-fg);
+  font-family: var(--so-font-head);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+.so-btn:hover:not(:disabled) {
+  background: var(--so-accent);
+}
+.so-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* thank-you */
+.so-thanks {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 24px 0;
+}
+.so-thanks-title {
+  margin: 0 0 10px;
+  font-family: var(--so-font-head);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--so-fg);
+}
+.so-thanks-text {
+  margin: 0;
+  font-size: 15px;
+  color: var(--so-muted);
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .so-order-section {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 28px 0;
+  }
+  .so-preview-wrap {
+    max-width: 360px;
+    margin: 0 auto;
+  }
+  .so-preview-col {
+    align-items: center;
+    text-align: center;
+  }
+  .so-map-section {
+    aspect-ratio: 16 / 9;
+  }
+}
