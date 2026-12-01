@@ -1,0 +1,38 @@
+<!-- =========================================================
+     SITWELL DIGGERS — список платівок  (Weblium custom code block)
+     Auto-generated from blocks/diggers-records/src/.
+     Do NOT edit blocks/diggers-records/dist/* by hand —
+     run `npm run build:diggers` after editing sources.
+     ========================================================= -->
+<style>
+{{STYLES}}
+</style>
+
+<section class="sd-wrap" id="sd">
+  <div class="sd-head">
+    <h2 class="sd-title">Список платівок</h2>
+    <div class="sd-count" id="sd-count"></div>
+  </div>
+  <div class="sd-controls">
+    <input class="sd-search" id="sd-q" type="search" placeholder="Пошук: артист, назва, лейбл або номер">
+    <select class="sd-select" id="sd-sort" aria-label="Сортування">
+      <option value="num">За номером</option>
+      <option value="new">Новіші надходження</option>
+      <option value="pa">Ціна: від дешевших</option>
+      <option value="pd">Ціна: від дорожчих</option>
+      <option value="ya">Рік: старіші</option>
+      <option value="yd">Рік: новіші</option>
+    </select>
+  </div>
+  <div class="sd-chips" id="sd-chips"></div>
+  <div class="sd-list" id="sd-list"><div class="sd-empty">Завантажуємо список…</div></div>
+  <button class="sd-btn sd-more" id="sd-more" style="display:none">Показати ще</button>
+  <div class="sd-toast" id="sd-toast"></div>
+</section>
+
+<script>
+window.DIGGERS_CONFIG = {{CONFIG_JSON}};
+</script>
+<script>
+{{SCRIPT}}
+</script>

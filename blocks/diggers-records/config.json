@@ -1,0 +1,22 @@
+{
+  "runtime_global": "DIGGERS_CONFIG",
+  "runtime": {
+    "CSV_URL": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQrHbQqF4wQv0u1PxZskS-4tfuv8YQSimPaO707vvQXQZlURNbDxKpWrOobsxcn_BP_37j-BccXkCpE/pub?gid=9101&single=true&output=csv",
+    "ORDER_URL": "https://t.me/sitwell17",
+    "PAGE_SIZE": 40,
+    "STYLES": [
+      "Techno",
+      "House",
+      "Tech House",
+      "Deep House",
+      "Progressive House",
+      "Minimal",
+      "Electro",
+      "Trance",
+      "Acid",
+      "Breaks",
+      "Disco",
+      "Drum n Bass"
+    ]
+  }
+}

@@ -61,6 +61,7 @@ directly.
 npm run build                  # builds all blocks
 npm run build:slipmat          # builds just slipmat-generator
 npm run build:order            # builds just slipmat-order
+npm run build:diggers          # builds just diggers-records
 ```
 
 Weblium's **Custom Code** block has three separate tabs — HTML, CSS/LESS, and
@@ -86,6 +87,7 @@ of the fully-composed output; **do not paste it into Weblium.**
 | ---- | ------- | ------------ |
 | [slipmat-generator](./blocks/slipmat-generator/) | Mapbox generator → downloadable print-ready PDF | https://sitwell.com.ua/slipmats#services |
 | [slipmat-order](./blocks/slipmat-order/) | Order variant: generates the PDF and sends it to a Worker (the customer never downloads it) | https://sitwell.com.ua/slipmats-with-custom-map *(not yet published)* |
+| [diggers-records](./blocks/diggers-records/) | Scena5 Diggers record list from the DIGGERS_v2 CSV | https://sitwell.com.ua/diggers |
 
 ## Order backend
 
@@ -106,4 +108,3 @@ and are git-ignored — never commit them. Worker secrets are set with
 `wrangler secret put`. The `.githooks/pre-commit` hook (enable once with
 `git config core.hooksPath .githooks`) blocks any commit that introduces a
 token or private key.
-```

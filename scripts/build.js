@@ -62,24 +62,34 @@ function buildBlock(blockName, env) {
   const script = fs.readFileSync(path.join(srcDir, 'script.js'), 'utf8');
   const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
 
-  // Compose the runtime config that will be exposed as window.SLIPMAT_CONFIG.
-  // Order-related keys are optional (only the slipmat-order block uses them);
-  // they are non-secret (a public endpoint URL + a public Turnstile site key)
-  // so they live in config.json, not .env.
-  const runtimeConfig = {
-    MAPBOX_TOKEN: env.MAPBOX_TOKEN || '',
-    MAPBOX_STYLE_GL: config.mapbox_style_gl,
-    MAPBOX_STYLE_STATIC: config.mapbox_style_static,
-    START_CENTER: config.start_center,
-    START_ZOOM: config.start_zoom,
-  };
-  if (config.order_endpoint !== undefined) runtimeConfig.ORDER_ENDPOINT = config.order_endpoint;
-  if (config.turnstile_site_key !== undefined)
-    runtimeConfig.TURNSTILE_SITE_KEY = config.turnstile_site_key;
-  if (config.price_uah !== undefined) runtimeConfig.PRICE_UAH = config.price_uah;
+  // Compose the runtime config exposed as window.<runtimeGlobal>.
+  // Blocks can declare it in config.json as { runtime_global, runtime };
+  // otherwise the slipmat (Mapbox) contract is used, exposed as
+  // window.SLIPMAT_CONFIG. Order-related keys are optional (only the
+  // slipmat-order block uses them); they are non-secret (a public endpoint
+  // URL + a public Turnstile site key) so they live in config.json, not .env.
+  let runtimeGlobal;
+  let runtimeConfig;
+  if (config.runtime_global) {
+    runtimeGlobal = config.runtime_global;
+    runtimeConfig = config.runtime || {};
+  } else {
+    runtimeGlobal = 'SLIPMAT_CONFIG';
+    runtimeConfig = {
+      MAPBOX_TOKEN: env.MAPBOX_TOKEN || '',
+      MAPBOX_STYLE_GL: config.mapbox_style_gl,
+      MAPBOX_STYLE_STATIC: config.mapbox_style_static,
+      START_CENTER: config.start_center,
+      START_ZOOM: config.start_zoom,
+    };
+    if (config.order_endpoint !== undefined) runtimeConfig.ORDER_ENDPOINT = config.order_endpoint;
+    if (config.turnstile_site_key !== undefined)
+      runtimeConfig.TURNSTILE_SITE_KEY = config.turnstile_site_key;
+    if (config.price_uah !== undefined) runtimeConfig.PRICE_UAH = config.price_uah;
 
-  if (!runtimeConfig.MAPBOX_TOKEN) {
-    console.warn(`⚠  ${blockName}: MAPBOX_TOKEN missing in .env — dist will have empty token`);
+    if (!runtimeConfig.MAPBOX_TOKEN) {
+      console.warn(`⚠  ${blockName}: MAPBOX_TOKEN missing in .env — dist will have empty token`);
+    }
   }
 
   if (!fs.existsSync(distDir)) fs.mkdirSync(distDir, { recursive: true });
@@ -128,7 +138,7 @@ function buildBlock(blockName, env) {
   fs.writeFileSync(cssOutPath, styles.trim() + '\n');
 
   // JS tab: runtime config declaration first, then the script IIFE.
-  const configLine = `window.SLIPMAT_CONFIG = ${JSON.stringify(runtimeConfig, null, 2)};\n`;
+  const configLine = `window.${runtimeGlobal} = ${JSON.stringify(runtimeConfig, null, 2)};\n`;
   const jsOutPath = path.join(distDir, 'weblium.js');
   fs.writeFileSync(jsOutPath, configLine + '\n' + script.trim() + '\n');
 
